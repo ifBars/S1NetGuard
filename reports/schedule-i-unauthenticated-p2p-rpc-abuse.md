@@ -30,6 +30,17 @@ The evidence supports High severity for multiplayer session and save integrity.
 It does not show remote code execution, host operating-system compromise, or
 Steam-account compromise.
 
+## Vendor Resolution
+
+On August 7, 2026, TVGS published [Schedule I patch `v0.4.6f12`](https://store.steampowered.com/news/app/3164500/view/701024152480383217).
+The patch notes state that the vulnerability allowing users to join a
+multiplayer game without being friends with the host was fixed and credit
+[ifBars](https://github.com/ifBars) for the write-up.
+
+This is the vendor's resolution statement. I have not independently rerun the
+two-client admission and RPC regression matrix on `v0.4.6f12`, so the technical
+evidence in this report remains scoped to `0.4.6f11 Alternate`.
+
 ## Background
 
 The relevant trust boundary is between a Steam-compatible transport connection
@@ -329,6 +340,10 @@ is:
 | Admitted but unauthorized RPC sender | Request blocked; money, dialogue, NPC state, and save remain unchanged. |
 
 ## Summary
+
+TVGS reports this issue fixed in `v0.4.6f12` and credited the write-up in the
+official patch notes. The repaired build has not yet been independently
+regression-tested by this project.
 
 The controlled GSE/Goldberg evidence shows that direct `LoadAsClient` admission
 can bypass current lobby membership in the tested Steam-compatible environment.

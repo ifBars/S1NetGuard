@@ -4,8 +4,8 @@
   <img src="assets/s1netguard-icon.png" alt="S1 Net Guard icon" width="160">
 </p>
 
-Host-side protection and security research for a Schedule I multiplayer
-admission flaw.
+Security research and a legacy host-side mitigation for a Schedule I
+multiplayer admission flaw fixed upstream in `v0.4.6f12`.
 
 https://github.com/user-attachments/assets/5ccbcb0d-00bd-40c6-bf06-567fb1dcb196
 
@@ -14,6 +14,18 @@ https://github.com/user-attachments/assets/5ccbcb0d-00bd-40c6-bf06-567fb1dcb196
 [Controlled reproduction](tests/Repro/README.md) |
 [Configuration](CONFIGURATION.md) |
 [Incident clip](evidence/streamer-incident.mp4)
+
+## Fixed upstream
+
+TVGS announced the fix in [Schedule I patch `v0.4.6f12`](https://store.steampowered.com/news/app/3164500/view/701024152480383217)
+on August 7, 2026. The patch notes credit
+[ifBars](https://github.com/ifBars) for the security write-up.
+
+Players should update the game rather than rely on S1 Net Guard. The mod and
+reproduction harness remain available for historical research and for hosts
+who knowingly operate an affected build. S1 Net Guard has not been validated
+for compatibility with `v0.4.6f12`, and the vendor's fix has not yet been
+independently regression-tested by this project.
 
 ## Confirmed behavior
 
@@ -32,7 +44,7 @@ unchanged Schedule I, FishySteamworks, FishNet, and game-RPC path. Its LAN lobby
 policy is not Valve-equivalent, so the unrelated-account Valve test remains
 deferred. The precise boundary is documented in [EVIDENCE.md](EVIDENCE.md#gse-compatibility-boundary).
 
-## What the mod does
+## What the mod does on affected builds
 
 S1 Net Guard checks the transport SteamID before FishNet authenticates a remote
 connection. By default, it admits the local host, a current-lobby Steam friend,
@@ -51,7 +63,11 @@ Controlled negative tests confirmed both layers:
 - An explicitly allowlisted peer connected, but the RPC guards blocked all
   three requests and kept the runtime and saved balance at `0`.
 
-## Install
+## Install on an affected build
+
+Do not install S1 Net Guard as a substitute for updating to `v0.4.6f12` or
+newer. The instructions below are retained for controlled research and for
+operators who understand the risks of running `0.4.6f11 Alternate`.
 
 Copy `local.build.props.example` to `local.build.props`, set the local game
 paths, and build the matching runtime:
@@ -72,18 +88,20 @@ The admission gate is enabled with fail-closed defaults. Hosts who invite a
 non-friend must add that SteamID64 to `AllowedSteamIds` or explicitly enable
 the broader lobby-member compatibility mode. See [CONFIGURATION.md](CONFIGURATION.md).
 
-## Recommended game fix
+## Upstream resolution
 
-The game should attach a session-aware FishNet `Authenticator` before starting
-the server. That authenticator must approve the transport-verified SteamID
-before FishNet reaches `ClientAuthenticated`. High-risk RPCs must separately
-validate the sender's session role and authority over the requested action.
+TVGS states that `v0.4.6f12` fixes the vulnerability that allowed users to join
+a multiplayer game without being friends with the host. The public patch notes
+do not describe the implementation, so this project does not claim that the
+game adopted the specific authenticator and RPC controls proposed below.
 
 The [security write-up](reports/schedule-i-unauthenticated-p2p-rpc-abuse.md#remediation)
 contains the proposed control flow and regression matrix.
 
 ## Validation status
 
+- Vendor resolution: announced for `v0.4.6f12`; independent regression testing
+  is not yet complete.
 - GSE direct-admission reproduction: passed on Mono `0.4.6f11 Alternate`.
 - GSE money, dialogue, NPC-control, and save-impact reproduction: passed twice.
 - GSE admission and RPC-defense controls: passed.

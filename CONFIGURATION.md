@@ -1,5 +1,11 @@
 # Configuration
 
+> [!IMPORTANT]
+> TVGS fixed the reported multiplayer admission issue in Schedule I
+> `v0.4.6f12`. Update the game instead of using S1 Net Guard as a substitute.
+> This configuration reference is retained for controlled research and affected
+> legacy builds; compatibility with the fixed release has not been validated.
+
 MelonLoader creates the `S1NetGuard` category in `UserData/MelonPreferences.cfg`.
 Restart the game after changing an entry.
 

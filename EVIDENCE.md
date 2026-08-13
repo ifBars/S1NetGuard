@@ -1,11 +1,20 @@
 # Evidence status
 
 This page separates source review, emulated runtime evidence, live Valve
-evidence, and deferred work. Raw logs contain SteamIDs, lobby IDs, local paths,
-and disposable saves, so they remain outside Git.
+evidence, vendor resolution, and deferred work. Raw logs contain SteamIDs,
+lobby IDs, local paths, and disposable saves, so they remain outside Git.
+
+TVGS announced in [patch `v0.4.6f12`](https://store.steampowered.com/news/app/3164500/view/701024152480383217)
+that it fixed the vulnerability that allowed users to join a multiplayer game
+without being friends with the host. The announcement credits
+[ifBars](https://github.com/ifBars) for the write-up. That vendor statement is
+authoritative for release status, but it is not an independent regression test
+of the repaired path. All positive reproduction evidence below applies to the
+tested `0.4.6f11 Alternate` build unless stated otherwise.
 
 | Claim | Status | Evidence boundary |
 | --- | --- | --- |
+| TVGS shipped an upstream fix for the reported issue. | Vendor-confirmed for `v0.4.6f12` | The official patch notes state that the unauthorized multiplayer-join vulnerability was fixed. This project has not independently reproduced the regression matrix on that build. |
 | Schedule I requests a four-member FriendsOnly lobby. | Confirmed | Mono source review and a live Valve host-side API-boundary probe captured `CreateLobby(k_ELobbyTypeFriendsOnly, 4)`. |
 | An unrelated identity can enter that lobby through Valve `JoinLobby`. | Deferred | Requires two unrelated real Steam accounts. GSE behavior cannot answer this platform-policy question. A denial counts as FriendsOnly enforcement only if `LobbyEnter_t` returns `k_EChatRoomEnterResponseNotAllowed` and both membership views show no entry; other failures are inconclusive. |
 | A client can skip lobby membership and connect through `LoadAsClient`. | Confirmed on Mono/GSE | Run `20260802-075529-e3b15683` recorded `peerInLobby=false`, FishNet authentication, player spawn, and completed game load. |
@@ -15,6 +24,7 @@ and disposable saves, so they remain outside Git.
 | The mod loads and resolves its target surfaces on both game runtimes. | Confirmed | Mono and IL2CPP builds and startup probes passed. Static surface verification passed for the reviewed runtime seams. |
 | The full exploit and mitigation chain reproduces on IL2CPP. | Not tested | IL2CPP build, startup, and surface compatibility do not substitute for a two-client gameplay reproduction. |
 | The direct path reproduces between two real Valve Steam accounts. | Deferred | The live host half passed; a matching client run has not been performed. |
+| The reported path is closed on `v0.4.6f12`. | Not independently tested | The vendor reports the issue fixed; the controlled two-client regression matrix has not been rerun on the repaired build. |
 
 ## GSE compatibility boundary
 
@@ -91,3 +101,6 @@ release number.
 The repository includes the controlled harness and evidence verifiers, but not
 the game, GSE, generated IL2CPP wrappers, raw logs, test saves, or compiled
 mod/probe binaries.
+
+`v0.4.6f12` is the vendor-identified fixed release, not a build represented by
+the hashes above.

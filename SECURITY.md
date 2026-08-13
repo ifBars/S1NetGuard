@@ -11,6 +11,9 @@ not own. Run the automated GSE lane only against the isolated host and client
 created by the runner. Run the Valve lane only with controlled accounts and a
 controlled host.
 
-Give the game developer time to review the report. Discuss newly discovered
-exploit details privately with the repository owner instead of opening a
-public issue containing live identifiers or weaponized traffic.
+TVGS announced an upstream fix in Schedule I `v0.4.6f12` and credited the
+[ifBars write-up](https://github.com/ifBars) in the
+[official patch notes](https://store.steampowered.com/news/app/3164500/view/701024152480383217).
+Update the game rather than relying on the defensive mod. Discuss newly
+discovered bypasses or regressions privately with the repository owner instead
+of opening a public issue containing live identifiers or weaponized traffic.
